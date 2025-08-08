@@ -223,6 +223,15 @@
             font-size: 0.875rem;
         }
 
+        /* Page Sections */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
         /* Main Content */
         main {
             padding: 3rem 0;
@@ -334,15 +343,7 @@
             color: white;
         }
 
-        .choice-btn-secondary {
-            border-color: #3b82f6;
-            color: #2563eb;
-        }
 
-        .choice-btn-secondary:hover {
-            background-color: #3b82f6;
-            color: white;
-        }
 
         .btn-content {
             display: flex;
@@ -368,22 +369,127 @@
             opacity: 0.8;
         }
 
-        .results-icon {
-            width: 2rem;
-            height: 2rem;
-            background-color: #3b82f6;
-            border-radius: 0.25rem;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.875rem;
-            transition: all 0.3s;
+
+
+        /* Registration Form Styles */
+        .form-section {
+            max-width: 48rem;
+            margin: 0 auto;
         }
 
-        .choice-btn-secondary:hover .results-icon {
-            background-color: white;
-            color: #3b82f6;
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-header h2 {
+            font-size: 1.875rem;
+            font-weight: bold;
+            color: #186b31;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: #6b7280;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: #186b31;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-btn:hover {
+            color: #134e24;
+        }
+
+        .registration-form {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-grid.two-cols {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #186b31;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .required {
+            color: #dc2626;
+        }
+
+        .submit-btn {
+            background-color: #186b31;
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0.875rem 2rem;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background-color: #134e24;
+        }
+
+        .form-note {
+            background-color: #f0f9ff;
+            border: 1px solid #0284c7;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            color: #0c4a6e;
+            font-size: 0.875rem;
         }
 
         /* Responsive Design */
@@ -425,6 +531,14 @@
             main {
                 padding: 2rem 0;
             }
+
+            .form-grid.two-cols {
+                grid-template-columns: 1fr;
+            }
+
+            .registration-form {
+                padding: 1.5rem;
+            }
         }
 
         @media (max-width: 640px) {
@@ -447,6 +561,10 @@
             .choice-header h3 {
                 font-size: 1.25rem;
             }
+
+            .registration-form {
+                padding: 1rem;
+            }
         }
     </style>
 </head>
@@ -456,13 +574,13 @@
         <div class="container">
             <div class="top-bar-content">
                 <div class="contact-info">
-                    <span class="desktop-only">📧 aeemcisereh@gmail.com</span>
-                    <span>📞 +225 0564035595</span>
+                    <span class="desktop-only">📧 aeemci@yahoo.fr</span>
+                    <span>📞 +225 27 33 75 42 12</span>
                 </div>
                 <div class="social-links">
-                    <a href="httpww.facebook.com/aeem">Facebook</a>
-                    <a href="httpstsapp_blank">WhatSapp</a>
-                    <a href="https://wwwtv1488" target="_blank">Youtube</a>
+                    <a href="https://www.facebook.com/aeemcice" target="_blank">Facebook</a>
+                    <a href="https://whatsapp.com/channel/0029VaF2TCY3mFY5DTSV1j1B" target="_blank">WhatSapp</a>
+                    <a href="https://www.youtube.com/@aeemcitv1488" target="_blank">Youtube</a>
                 </div>
             </div>
         </div>
@@ -479,16 +597,44 @@
                         <h1>AEEMCI</h1>
                         <p>Association des Élèves et Étudiants Musulmans de Côte d'Ivoire</p>
                     </div>
-                          <p>SECRETARIAT REGIONAL DU HAMBOL</p><b>
-                    </div>
-
                 </div>
 
                 <!-- Desktop Navigation -->
                 <ul class="nav-menu">
-                    <li><a href="/">Accueil</a></li>
-                    
-                                                        
+                    <li><a href="#" onclick="showHomePage()">Accueil</a></li>
+
+                    <li class="dropdown">
+                        <button class="dropdown-btn">
+                            Aeemci <span>▾</span>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="/historique">Historique</a>
+                            <a href="/bureau">Bureau</a>
+                            <a href="/organes">Organes Centraux</a>
+                        </div>
+                    </li>
+
+                    <li class="dropdown">
+                        <button class="dropdown-btn">
+                            Activités <span>▾</span>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="/formations">Formations</a>
+                            <a href="/opportunites">Opportunité</a>
+                            <a href="/carte_membre">Carte Membre</a>
+                        </div>
+                    </li>
+
+                    <li class="dropdown">
+                        <button class="dropdown-btn">
+                            Médiathèque <span>▾</span>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="/images">Images</a>
+                            <a href="/videos">Vidéos</a>
+                        </div>
+                    </li>
+
                     <li><a href="/contact">Contact</a></li>
                 </ul>
 
@@ -500,83 +646,221 @@
                 </button>
             </div>
 
-          
-                                               <div class="nav-item">
+            <!-- Mobile Menu -->
+            <div class="mobile-menu" id="mobileMenu">
+                <div class="nav-item">
+                    <a href="#" onclick="showHomePage()">Accueil</a>
+                </div>
+                <div class="nav-item">
+                    <div style="font-weight: 500; color: #374151; margin-bottom: 0.5rem;">Aeemci</div>
+                    <div class="sub-items">
+                        <a href="/historique">Historique</a>
+                        <a href="/bureau">Bureau</a>
+                        <a href="/organes">Organes Centraux</a>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <div style="font-weight: 500; color: #374151; margin-bottom: 0.5rem;">Activités</div>
+                    <div class="sub-items">
+                        <a href="/formations">Formations</a>
+                        <a href="/opportunites">Opportunité</a>
+                        <a href="/carte_membre">Carte Membre</a>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <div style="font-weight: 500; color: #374151; margin-bottom: 0.5rem;">Médiathèque</div>
+                    <div class="sub-items">
+                        <a href="/images">Images</a>
+                        <a href="/videos">Vidéos</a>
+                    </div>
+                </div>
+                <div class="nav-item">
                     <a href="/contact">Contact</a>
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- Main Content -->
-    <main>
-        <div class="container">
-            <!-- App Header -->
-            <div class="app-header">
-                <div class="app-logo">
-                    <div class="logo-circle">A</div>
-                    <div class="app-logo-text">
-                        <h1>AEEMCI</h1>
-                        <p>Inscription au Séminaire de Formation Islamique du Hambol</p>
+    <!-- Home Page Section -->
+    <div id="homePage" class="page-section active">
+        <main>
+            <div class="container">
+                <!-- App Header -->
+                <div class="app-header">
+                    <div class="app-logo">
+                        <div class="logo-circle">A</div>
+                        <div class="app-logo-text">
+                            <h1>AEEMCI</h1>
+                            <p>Inscription au Séminaire National de Formation Islamique</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Welcome Section -->
+                <div class="welcome-section">
+                    <div class="welcome-title">
+                        <div class="welcome-title-content">
+                            <div class="star-icon">★</div>
+                            <h2>Bienvenue au SENAFOI 2025</h2>
+                        </div>
+                    </div>
+
+                    <!-- Choice Section -->
+                    <div class="choice-section">
+                        <div class="choice-header">
+                            <h3>Inscription SENAFOI 2025</h3>
+                            <p>Cliquez sur le bouton ci-dessous pour vous inscrire</p>
+                        </div>
+
+                        <div class="choice-buttons">
+                            <!-- Register Button -->
+                            <button class="choice-btn choice-btn-primary" onclick="showRegistrationForm()">
+                                <div class="btn-content">
+                                    <div class="btn-icon">+</div>
+                                    <div class="btn-text">
+                                        <span class="btn-title">M'inscrire au SENAFOI 2025</span>
+                                        <span class="btn-subtitle">Nouvelle inscription pour cette année</span>
+                                    </div>
+                                </div>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
+        </main>
+    </div>
 
-            <!-- Welcome Section -->
-            <div class="welcome-section">
-                <div class="welcome-title">
-                    <div class="welcome-title-content">
-                        <div class="star-icon">★</div>
-                        <h2>Bienvenue au SEFIHA 2026</h2>
+    <!-- Registration Form Section -->
+    <div id="registrationPage" class="page-section">
+        <main>
+            <div class="container">
+                <div class="form-section">
+                    <button class="back-btn" onclick="showHomePage()">
+                        ← Retour à l'accueil
+                    </button>
+
+                    <div class="form-header">
+                        <h2>Inscription SENAFOI 2025</h2>
+                        <p>Veuillez remplir tous les champs requis pour votre inscription</p>
                     </div>
-                </div>
 
-                <!-- Choice Section -->
-                <div class="choice-section">
-                    <div class="choice-header">
-                        <h3>Que souhaitez-vous faire ?</h3>
-                        <p></p>
+                    <div class="form-note">
+                        📋 Tous les champs marqués d'une étoile (*) sont obligatoires. Assurez-vous de fournir des informations exactes.
                     </div>
 
-                    <div class="choice-buttons">
-                        <!-- Register Button -->
-                        <button class="choice-btn choice-btn-primary">
-                            <div class="btn-content">
-                                <div class="btn-icon">+</div>
-                                <div class="btn-text">
-                                    <span class="btn-title">M'inscrire au SEFIHA 2026</span>
-                                    <span class="btn-subtitle">Nouvelle inscription pour cette année</span>
-                                </div>
+                    <form class="registration-form" onsubmit="submitRegistration(event)">
+                        <div class="form-grid two-cols">
+                            <div class="form-group">
+                                <label for="lastName">Nom de famille <span class="required">*</span></label>
+                                <input type="text" id="lastName" name="lastName" required>
                             </div>
-                        </button>
+                            <div class="form-group">
+                                <label for="firstName">Prénoms <span class="required">*</span></label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                        </div>
 
-                       
+                        <div class="form-grid two-cols">
+                            <div class="form-group">
+                                <label for="birthDate">Date de naissance <span class="required">*</span></label>
+                                <input type="date" id="birthDate" name="birthDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">Sexe <span class="required">*</span></label>
+                                <select id="gender" name="gender" required>
+                                    <option value="">Sélectionnez...</option>
+                                    <option value="M">Masculin</option>
+                                    <option value="F">Féminin</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-grid two-cols">
+                            <div class="form-group">
+                                <label for="phone">Numéro de téléphone <span class="required">*</span></label>
+                                <input type="tel" id="phone" name="phone" placeholder="+225 XX XX XX XX XX" required>
+                                  </div>
+
+                         </div>
+
+                        <div class="form-grid two-cols">
+                            <div class="form-group">
+                                <label for="educationLevel">Niveau d'étude <span class="required">*</span></label>
+                                <select id="educationLevel" name="educationLevel" required>
+                                    <option value="">Sélectionnez votre niveau...</option>
+                                    <option value="college">Collège</option>
+                                    <option value="lycee">Lycée</option>
+                                    <option value="licence">Licence</option>
+                                    <option value="master">Master</option>
+                                    <option value="doctorat">Doctorat</option>
+                                    <option value="Primaire">Autre</option>
+                                </select>
+                            </div>
+                          
+              
+                              </div>
+                        <button type="submit" class="submit-btn">
+                            Soumettre ma candidature
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
     <script>
         function toggleMobileMenu() {
             const mobileMenu = document.getElementById('mobileMenu');
             mobileMenu.classList.toggle('active');
         }
 
+        function showHomePage() {
+            document.getElementById('homePage').classList.add('active');
+            document.getElementById('registrationPage').classList.remove('active');
+            document.getElementById('mobileMenu').classList.remove('active');
+        }
+
+        function showRegistrationForm() {
+            document.getElementById('homePage').classList.remove('active');
+            document.getElementById('registrationPage').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+
+
+        function submitRegistration(event) {
+            event.preventDefault();
+
+            // Get form data
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+
+            // Basic validation
+            const requiredFields = ['lastName', 'firstName', 'birthDate', 'gender', 'phone', 'address'];
+            const missing = requiredFields.filter(field => !data[field]);
+
+            if (missing.length > 0) {
+                alert('Veuillez remplir tous les champs obligatoires :\n' + missing.join(', '));
+                return;
+            }
+
+            // Simulate form submission
+            alert(`Inscription soumise avec succès !\n\nMerci ${data.firstName} ${data.lastName}, votre candidature pour le SENAFOI 2025 a été enregistrée.\n\nVous recevrez une confirmation par SMS au ${data.phone} dans les prochains jours.`);
+
+            // Reset form and go back to home
+            event.target.reset();
+            showHomePage();
+        }
+
         // Close mobile menu when clicking outside
         document.addEventListener('click', function(event) {
             const mobileMenu = document.getElementById('mobileMenu');
             const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-            
+
             if (!mobileMenuBtn.contains(event.target) && !mobileMenu.contains(event.target)) {
                 mobileMenu.classList.remove('active');
             }
         });
-
-        // Add click handlers for buttons
-        document.addEventListener('DOMContentLoaded', function() {
-            const registerBtn = document.querySelector('.choice-btn-primary');
-            const resultsBtn = document.querySelector('.choice-btn-secondary');
-
-            registerBtn.addEventListener('click', function() {
-                alert('Redirection vers le formulaire d\'inscription SEFIHA 2026 2025');
-                // window.location.href = '/inscription';
-            });
-           });
     </script>
 </body>
 </html>
