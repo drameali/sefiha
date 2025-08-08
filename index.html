@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEEMCI - Association des Élèves et Étudiants Musulmans de Côte d'Ivoire</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8fbf9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: #186b31;
+            color: white;
+            padding: 0.5rem 0;
+            font-size: 0.875rem;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover {
+            color: #86efac;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-circle {
+            width: 3rem;
+            height: 3rem;
+            background-color: #186b31;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.125rem;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #186b31;
+            margin-bottom: 0.25rem;
+        }
+
+        .logo-text p {
+            font-size: 0.875rem;
+            color: #6b7280;
+            max-width: 24rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #374151;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-menu a:hover {
+            color: #186b31;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-btn {
+            background: none;
+            border: none;
+            color: #374151;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            transition: color 0.2s;
+        }
+
+        .dropdown-btn:hover {
+            color: #186b31;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 0.25rem;
+            background: white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-radius: 0.375rem;
+            padding: 0.5rem 0;
+            min-width: 12rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s;
+            z-index: 50;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.5rem 1rem;
+            color: #374151;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: #f9fafb;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu-btn span {
+            width: 1.5rem;
+            height: 2px;
+            background-color: #6b7280;
+            margin-bottom: 0.25rem;
+        }
+
+        .mobile-menu-btn span:last-child {
+            margin-bottom: 0;
+        }
+
+        .mobile-menu {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu .nav-item {
+            padding: 0.5rem 0;
+        }
+
+        .mobile-menu .sub-items {
+            padding-left: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .mobile-menu .sub-items a {
+            display: block;
+            padding: 0.25rem 0;
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        /* Main Content */
+        main {
+            padding: 3rem 0;
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .app-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .app-logo-text {
+            text-align: left;
+        }
+
+        .app-logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #186b31;
+        }
+
+        .app-logo-text p {
+            color: #6b7280;
+        }
+
+        .welcome-section {
+            max-width: 64rem;
+            margin: 0 auto;
+        }
+
+        .welcome-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .welcome-title-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .star-icon {
+            color: #186b31;
+            font-size: 1.5rem;
+        }
+
+        .welcome-title h2 {
+            font-size: 1.875rem;
+            font-weight: bold;
+            color: #1f2937;
+        }
+
+        .choice-section {
+            background-color: #caebdd;
+            border-radius: 1.5rem;
+            padding: 2rem;
+        }
+
+        .choice-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .choice-header h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #186b31;
+            margin-bottom: 0.75rem;
+        }
+
+        .choice-header p {
+            color: #6b7280;
+        }
+
+        .choice-buttons {
+            max-width: 32rem;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .choice-btn {
+            width: 100%;
+            background: white;
+            border: 2px solid;
+            border-radius: 1rem;
+            padding: 1.5rem 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .choice-btn-primary {
+            border-color: #186b31;
+            color: #186b31;
+        }
+
+        .choice-btn-primary:hover {
+            background-color: #186b31;
+            color: white;
+        }
+
+        .choice-btn-secondary {
+            border-color: #3b82f6;
+            color: #2563eb;
+        }
+
+        .choice-btn-secondary:hover {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        .btn-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-icon {
+            font-size: 1.875rem;
+            font-weight: bold;
+        }
+
+        .btn-text .btn-title {
+            display: block;
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .btn-text .btn-subtitle {
+            display: block;
+            font-size: 0.875rem;
+            opacity: 0.8;
+        }
+
+        .results-icon {
+            width: 2rem;
+            height: 2rem;
+            background-color: #3b82f6;
+            border-radius: 0.25rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            transition: all 0.3s;
+        }
+
+        .choice-btn-secondary:hover .results-icon {
+            background-color: white;
+            color: #3b82f6;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .contact-info .desktop-only {
+                display: none;
+            }
+
+            .social-links {
+                display: none;
+            }
+
+            .logo-text h1 {
+                font-size: 1.25rem;
+            }
+
+            .logo-text p {
+                font-size: 0.75rem;
+            }
+
+            .choice-section {
+                padding: 2rem 1.5rem;
+            }
+
+            .welcome-title h2 {
+                font-size: 1.5rem;
+            }
+
+            main {
+                padding: 2rem 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 0.75rem;
+            }
+
+            .choice-section {
+                padding: 1.5rem 1rem;
+            }
+
+            .choice-btn {
+                padding: 1rem 1.5rem;
+            }
+
+            .btn-content {
+                gap: 0.75rem;
+            }
+
+            .choice-header h3 {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="contact-info">
+                    <span class="desktop-only">📧 aeemcisereh@gmail.com</span>
+                    <span>📞 +225 0564035595</span>
+                </div>
+                <div class="social-links">
+                    <a href="httpww.facebook.com/aeem">Facebook</a>
+                    <a href="httpstsapp_blank">WhatSapp</a>
+                    <a href="https://wwwtv1488" target="_blank">Youtube</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <!-- Logo -->
+                <div class="logo-section">
+                    <div class="logo-circle">A</div>
+                    <div class="logo-text">
+                        <h1>AEEMCI</h1>
+                        <p>Association des Élèves et Étudiants Musulmans de Côte d'Ivoire</p>
+                    </div>
+                          <p>SECRETARIAT REGIONAL DU HAMBOL</p><b>
+                    </div>
+
+                </div>
+
+                <!-- Desktop Navigation -->
+                <ul class="nav-menu">
+                    <li><a href="/">Accueil</a></li>
+                    
+                                                        
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+          
+                                               <div class="nav-item">
+                    <a href="/contact">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- App Header -->
+            <div class="app-header">
+                <div class="app-logo">
+                    <div class="logo-circle">A</div>
+                    <div class="app-logo-text">
+                        <h1>AEEMCI</h1>
+                        <p>Inscription au Séminaire de Formation Islamique du Hambol</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <div class="welcome-title">
+                    <div class="welcome-title-content">
+                        <div class="star-icon">★</div>
+                        <h2>Bienvenue au SEFIHA 2026</h2>
+                    </div>
+                </div>
+
+                <!-- Choice Section -->
+                <div class="choice-section">
+                    <div class="choice-header">
+                        <h3>Que souhaitez-vous faire ?</h3>
+                        <p></p>
+                    </div>
+
+                    <div class="choice-buttons">
+                        <!-- Register Button -->
+                        <button class="choice-btn choice-btn-primary">
+                            <div class="btn-content">
+                                <div class="btn-icon">+</div>
+                                <div class="btn-text">
+                                    <span class="btn-title">M'inscrire au SEFIHA 2026</span>
+                                    <span class="btn-subtitle">Nouvelle inscription pour cette année</span>
+                                </div>
+                            </div>
+                        </button>
+
+                       
+    <script>
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (!mobileMenuBtn.contains(event.target) && !mobileMenu.contains(event.target)) {
+                mobileMenu.classList.remove('active');
+            }
+        });
+
+        // Add click handlers for buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            const registerBtn = document.querySelector('.choice-btn-primary');
+            const resultsBtn = document.querySelector('.choice-btn-secondary');
+
+            registerBtn.addEventListener('click', function() {
+                alert('Redirection vers le formulaire d\'inscription SEFIHA 2026 2025');
+                // window.location.href = '/inscription';
+            });
+           });
+    </script>
+</body>
+</html>

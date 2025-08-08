@@ -1,0 +1,173 @@
+<!-- recu.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Reçu d'inscription SEFIHA 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: #f8fbf9;
+    margin: 0; padding: 2rem;
+    color: #333;
+  }
+  .receipt {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 0 15px rgb(0 0 0 / 0.1);
+    border-top: 5px solid #186b31;
+    page-break-after: always;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  header h1 {
+    margin: 0;
+    color: #186b31;
+    font-weight: 700;
+  }
+  .orange-banner {
+    background: #f97316;
+    color: white;
+    text-align: center;
+    padding: 0.5rem 0;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    border-radius: 0.5rem;
+  }
+  .section {
+    margin-bottom: 1.5rem;
+  }
+  .section-title {
+    font-weight: 700;
+    color: #186b31;
+    margin-bottom: 0.5rem;
+    border-bottom: 2px solid #186b31;
+    padding-bottom: 0.25rem;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .info-label {
+    font-weight: 600;
+    color: #555;
+  }
+  .photo {
+    max-width: 150px;
+    max-height: 150px;
+    border-radius: 1rem;
+    object-fit: cover;
+    border: 2px solid #186b31;
+  }
+  .qr-code {
+    margin-top: 1rem;
+    width: 150px;
+    height: 150px;
+  }
+  .footer {
+    font-size: 0.9rem;
+    background: #f97316;
+    color: white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    text-align: center;
+    margin-top: 2rem;
+  }
+  button#printBtn {
+    background-color: #186b31;
+    color: white;
+    border: none;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    border-radius: 1rem;
+    cursor: pointer;
+    margin-top: 1rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="receipt" id="receipt">
+  <header>
+    <h1>REÇU D’INSCRIPTION SEFIHA 2026</h1>
+  </header>
+  <div class="orange-banner">Association des Élèves et Étudiants Musulmans de Côte d'Ivoire - AEEMCI</div>
+
+  <div class="section info-grid">
+    <div>
+      <div><span class="info-label">Prénom :</span> <span id="prenom"></span></div>
+      <div><span class="info-label">Nom :</span> <span id="nom"></span></div>
+      <div><span class="info-label">Sexe :</span> <span id="sexe"></span></div>
+      <div><span class="info-label">Niveau :</span> <span id="niveau"></span></div>
+      <div><span class="info-label">Sous-comité :</span> <span id="souscomite"></span></div>
+      <div><span class="info-label">Numéro personnel :</span> <span id="numPersonnel"></span></div>
+      <div><span class="info-label">Numéro parent :</span> <span id="numParent"></span></div>
+      <div><span class="info-label">Montant payé :</span> <span id="montant"></span> F CFA</div>
+    </div>
+    <div style="text-align:center;">
+      <img id="photo" alt="Photo participant" class="photo" />
+      <canvas id="qrcode" class="qr-code"></canvas>
+    </div>
+  </div>
+
+  <button id="printBtn">Imprimer le reçu</button>
+  <div class="footer">
+    Merci pour votre inscription au SEFIHA 2026. Conservez ce reçu précieusement.
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<script>
+  // Récupérer les données stockées
+  const dataRaw = sessionStorage.getItem('inscriptionData');
+  if(!dataRaw){
+    alert('Aucune donnée d\'inscription trouvée. Veuillez refaire l\'inscription.');
+    window.location.href = 'index.html';
+  }
+  const data = JSON.parse(dataRaw);
+
+  // Afficher les données dans le reçu
+  document.getElementById('prenom').textContent = data.prenom;
+  document.getElementById('nom').textContent = data.nom;
+  document.getElementById('sexe').textContent = data.sexe === 'F' ? 'Féminin' : 'Masculin';
+  document.getElementById('niveau').textContent = data.niveau;
+  document.getElementById('souscomite').textContent = data.souscomite;
+  document.getElementById('numPersonnel').textContent = data.numPersonnel;
+  document.getElementById('numParent').textContent = data.numParent;
+  document.getElementById('montant').textContent = data.montant;
+
+  // Afficher la photo
+  const photoElem = document.getElementById('photo');
+  photoElem.src = data.photoBase64;
+
+  // Générer QR code avec infos clés (JSON string)
+  const qrCanvas = document.getElementById('qrcode');
+  QRCode.toCanvas(qrCanvas, JSON.stringify({
+    prenom: data.prenom,
+    nom: data.nom,
+    sexe: data.sexe,
+    niveau: data.niveau,
+    souscomite: data.souscomite,
+    numPersonnel: data.numPersonnel,
+    montant: data.montant
+  }), { width: 150 }, function (error) {
+    if (error) console.error(error);
+  });
+
+  // Imprimer
+  document.getElementById('printBtn').addEventListener('click', () => {
+    window.print();
+  });
+</script>
+
+</body>
+</html>
